@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opsec // the fast, private browser for Windows</title>
-<meta name="description" content="Opsec is a fast, privacy-first web browser for Windows, written in Rust. Ads and trackers blocked before they load, incognito tabs, encrypted login saver, YouTube ad blocking, themes and a command bar.">
+<meta name="description" content="Opsec is a fast, privacy-first web browser for Windows, written in Rust. Ads and trackers blocked before they load, incognito tabs, encrypted login saver, themes and a command bar. Scores 27.4 on Speedometer 3.1.">
 <meta property="og:title" content="Opsec // the fast, private browser for Windows">
-<meta property="og:description" content="Ads and trackers blocked before they load. Written in Rust. By Lunar and Shazy.">
+<meta property="og:description" content="A fast, private browser for Windows. Ads and trackers blocked before they load. Written in Rust. Free download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opsec-bss.pages.dev/">
+<meta property="og:site_name" content="Opsec">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opsec // the fast, private browser for Windows">
+<meta name="twitter:description" content="A fast, private browser for Windows. Ads and trackers blocked before they load. Written in Rust. Free download.">
+<meta name="twitter:image" content="https://opsec-bss.pages.dev/assets/shots/overview.webp">
 <meta property="og:image" content="https://opsec-bss.pages.dev/assets/shots/overview.webp">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -75,6 +82,19 @@
   .shot::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -60px; height: 60px; background: radial-gradient(50% 100% at 50% 0, rgba(57,255,136,.25), transparent); filter: blur(10px); }
 
   /* stats */
+  .bench { margin-top: 34px; padding: 28px 26px 20px; border: 1px solid var(--line); border-radius: 6px; background: linear-gradient(160deg, #0b0d0b, #000 60%); }
+  .br { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .br .nm { font-size: 12px; letter-spacing: 2px; color: var(--dim); }
+  .br.me .nm { color: #fff; }
+  .br .tr { height: 26px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 8px); overflow: hidden; }
+  .br .tr i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3a3a3a, #6a6a6a); transition: width 1.4s cubic-bezier(.16,1,.3,1) .2s; }
+  .br.me .tr i { background: linear-gradient(90deg, #5fdc2a, #b8ff3a 70%, #eaff7a); box-shadow: 0 0 22px rgba(170,255,60,.55); }
+  .bench.in .br .tr i { width: var(--w); }
+  .br b { font: 900 30px/1 "OpsecDots", monospace; text-align: right; color: #9a9a9a; }
+  .br.me b { color: var(--neon); text-shadow: 0 0 14px var(--glow); }
+  .bfoot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 11px; letter-spacing: 1.2px; color: var(--dim); text-transform: uppercase; }
+  .bfoot b { color: var(--neon); }
+  @media (max-width: 640px) { .br { grid-template-columns: 80px 1fr 52px; gap: 10px; } .br b { font-size: 22px; } }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 110px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
   .stat { background: #000; padding: 26px 22px; }
   .stat b { display: block; font: 900 46px/1 "OpsecDots", monospace; color: var(--neon); text-shadow: 0 0 16px var(--glow); }
@@ -171,6 +191,7 @@
   <nav class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="">OPSEC</a>
     <div class="links">
+      <a href="#bench">[ SPEED ]</a>
       <a href="#features">[ FEATURES ]</a>
       <a href="#screens">[ SCREENS ]</a>
       <a href="#install">[ INSTALL ]</a>
@@ -204,13 +225,24 @@
       <div class="stat rv" style="--d:.18s"><b>RUST</b><span>Lightweight native shell</span></div>
     </div>
 
+    <section id="bench">
+      <div class="kick rv">[ BENCHMARK ]</div>
+      <h2 class="rv">FASTER WHERE IT <i>COUNTS</i>.</h2>
+      <p class="sub rv">Speedometer 3.1 measures how quickly a browser runs real web apps. Higher is better. Same PC, same session.</p>
+      <div class="bench rv">
+        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:100%"></i></div><b>27.4</b></div>
+        <div class="br"><span class="nm">OPERA GX</span><div class="tr"><i style="--w:74.8%"></i></div><b>20.5</b></div>
+        <div class="bfoot"><span><b>+34%</b> higher score than Opera GX</span><span>Speedometer 3.1 // our own test, results vary by PC</span></div>
+      </div>
+    </section>
+
     <section id="features">
       <div class="kick rv">[ FEATURES ]</div>
       <h2 class="rv">PRIVATE BY <i>DEFAULT</i>.</h2>
       <p class="sub rv">Everything that matters is on from the first launch. No sign up, no sync servers, no data leaving your PC.</p>
       <div class="grid">
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Ad Blocker</h3><p>Ads and trackers are cut off at the network level, before a single byte loads. Strict tracking prevention, fingerprint protection and cookie banners auto-rejected.</p></div>
-        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></div><h3>YouTube ad blocking</h3><p>Video ads are skipped and ad slots hidden. One switch in the Ad Blocker menu.</p></div>
+        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></div><h3>Video pop-out</h3><p>Pop any web video into a floating window and keep browsing. The built-in player also plays files from your PC.</p></div>
         <div class="card rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.2 2.3 2 4 2s3-.8 4-2M9 9.5h.01M15 9.5h.01"/></svg></div><h3>Incognito tabs</h3><p>Open one with <kbd>CTRL+SHIFT+N</kbd>. No history, cookies, logins or form data. Gone the moment you close it.</p></div>
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div><h3>Encrypted login saver</h3><p>Opsec's own login saver, locked to your Windows account. Logins never leave your PC.</p></div>
         <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7l4 4-4 4M11 17h9"/></svg></div><h3>Command bar</h3><p>Press <kbd>CTRL+K</kbd> to jump to any tab, bookmark or action, or search the web, from one box.</p></div>
@@ -230,7 +262,7 @@
         <figure class="rv"><div class="im"><img src="assets/shots/command.webp" width="560" height="192" loading="lazy" alt="Command bar"></div><figcaption><b>COMMAND BAR</b> // ctrl+k</figcaption></figure>
         <figure class="rv" style="--d:.06s"><div class="im"><img src="assets/shots/control.webp" width="420" height="680" loading="lazy" alt="Control panel" style="max-height:420px;width:auto"></div><figcaption><b>CONTROL</b> // ram, network, cpu</figcaption></figure>
         <div class="trio">
-          <figure class="rv"><div class="im"><img src="assets/shots/adblock.webp" width="320" height="271" loading="lazy" alt="Ad Blocker menu"></div><figcaption><b>AD BLOCKER</b> // with youtube</figcaption></figure>
+          <figure class="rv"><div class="im"><img src="assets/shots/adblock.webp" width="320" height="271" loading="lazy" alt="Ad Blocker menu"></div><figcaption><b>AD BLOCKER</b> // blocked before it loads</figcaption></figure>
           <figure class="rv" style="--d:.06s"><div class="im"><img src="assets/shots/login.webp" width="340" height="211" loading="lazy" alt="Save login prompt"></div><figcaption><b>LOGIN SAVER</b> // encrypted</figcaption></figure>
           <figure class="rv" style="--d:.12s"><div class="im"><img src="assets/shots/installer.webp" width="1360" height="470" loading="lazy" alt="Opsec setup"></div><figcaption><b>SETUP</b> // no admin needed</figcaption></figure>
         </div>
