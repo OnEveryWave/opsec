@@ -1,5 +1,7 @@
 # OPSEC
 
+**Website:** https://oneverywave.github.io/opsec
+
 **A fast, privacy-first browser for Windows, written in Rust.**
 
 Opsec blocks ads and trackers before they even load, keeps nothing you don't ask it to, and stays out of your way with a dark, minimal look.
