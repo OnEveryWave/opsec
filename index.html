@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opsec // the fast, private browser for Windows</title>
-<meta name="description" content="Opsec is a fast, privacy-first web browser for Windows, written in Rust. Ads and trackers blocked before they load, incognito tabs, encrypted login saver, themes and a command bar. Scores 27.4 on Speedometer 3.1.">
+<meta name="description" content="Opsec is a fast, privacy-first web browser for Windows, written in Rust. Ads and trackers blocked before they load, incognito tabs, encrypted login saver, themes and a command bar. Scores 27.4 on Speedometer 3.1 and uses less than half the RAM of other browsers.">
 <meta property="og:title" content="Opsec // the fast, private browser for Windows">
 <meta property="og:description" content="A fast, private browser for Windows. Ads and trackers blocked before they load. Written in Rust. Free download.">
 <meta property="og:type" content="website">
@@ -92,6 +92,18 @@
   .bench.in .br .tr i { width: var(--w); }
   .br b { font: 900 30px/1 "OpsecDots", monospace; text-align: right; color: #9a9a9a; }
   .br.me b { color: var(--neon); text-shadow: 0 0 14px var(--glow); }
+  .btitle { margin-top: 46px; font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #ddd; }
+  .btitle em { font-style: normal; color: var(--neon); margin-left: 10px; font-size: 10.5px; }
+  .ram { margin-top: 14px; }
+  .br .tr { position: relative; }
+  .br .tr u { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 9.5px; letter-spacing: 1.6px; color: rgba(0,0,0,.75); opacity: 0; transition: opacity .4s 1.2s; }
+  .bench.in .tr u { opacity: 1; }
+  .br:not(.me) .tr u { color: rgba(255,255,255,.75); }
+  .bench.in .br .tr i.fl { animation: flick 1.6s ease-in-out 1.6s infinite; }
+  @keyframes flick { 0%,100% { width: var(--w); } 30% { width: calc(var(--w) + 6%); } 60% { width: calc(var(--w) - 4%); } }
+  .br b small { font-size: 11px; margin-left: 2px; letter-spacing: 1px; font-family: "OpsecMono", monospace; font-weight: 600; }
+  .ram .br { grid-template-columns: 110px 1fr 96px; }
+  @media (max-width: 640px) { .ram .br { grid-template-columns: 80px 1fr 70px; } .btitle em { display: block; margin: 4px 0 0; } }
   .bfoot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 11px; letter-spacing: 1.2px; color: var(--dim); text-transform: uppercase; }
   .bfoot b { color: var(--neon); }
   @media (max-width: 640px) { .br { grid-template-columns: 80px 1fr 52px; gap: 10px; } .br b { font-size: 22px; } }
@@ -227,14 +239,23 @@
 
     <section id="bench">
       <div class="kick rv">[ BENCHMARK ]</div>
-      <h2 class="rv">FASTER WHERE IT <i>COUNTS</i>.</h2>
-      <p class="sub rv">Speedometer 3.1 measures how quickly a browser runs real web apps. Higher is better. Same PC, same session.</p>
-      <div class="bench rv">
+      <h2 class="rv">FASTER. <i>LIGHTER</i>.</h2>
+      <p class="sub rv">Speedometer 3.1 measures how quickly a browser runs real web apps (higher is better). Then we opened 10 tabs playing video in the background and watched the RAM. Same PC for every browser.</p>
+      <h3 class="btitle rv" style="margin-top:34px">SPEED // SPEEDOMETER 3.1 <em>HIGHER IS BETTER</em></h3>
+      <div class="bench rv" style="margin-top:14px">
         <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:100%"></i></div><b>27.4</b></div>
         <div class="br"><span class="nm">EDGE</span><div class="tr"><i style="--w:77.7%"></i></div><b>21.3</b></div>
-        <div class="br"><span class="nm">OPERA GX</span><div class="tr"><i style="--w:74.8%"></i></div><b>20.5</b></div>
+        <div class="br"><span class="nm">OPERA</span><div class="tr"><i style="--w:74.8%"></i></div><b>20.5</b></div>
         <div class="br"><span class="nm">CHROME</span><div class="tr"><i style="--w:70.8%"></i></div><b>19.4</b></div>
-        <div class="bfoot"><span><b>+29%</b> vs Edge // <b>+34%</b> vs Opera GX // <b>+41%</b> vs Chrome</span><span>Speedometer 3.1 // our own test, results vary by PC</span></div>
+        <div class="bfoot"><span><b>+29%</b> vs Edge // <b>+34%</b> vs Opera // <b>+41%</b> vs Chrome</span><span>Speedometer 3.1 // our own test, results vary by PC</span></div>
+      </div>
+      <h3 class="btitle rv">MEMORY // 10 TABS PLAYING VIDEO IN THE BACKGROUND <em>LOWER IS BETTER</em></h3>
+      <div class="bench ram rv">
+        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:33.3%"></i><u>STEADY</u></div><b>1.5<small>GB</small></b></div>
+        <div class="br"><span class="nm">EDGE</span><div class="tr"><i class="fl" style="--w:77.8%"></i><u>FLUCTUATES</u></div><b>3.5<small>GB+</small></b></div>
+        <div class="br"><span class="nm">CHROME</span><div class="tr"><i style="--w:88.9%"></i></div><b>4<small>GB+</small></b></div>
+        <div class="br"><span class="nm">OPERA</span><div class="tr"><i style="--w:88.9%"></i></div><b>4<small>GB+</small></b></div>
+        <div class="bfoot"><span>Opsec uses <b>less than half</b> the RAM, with barely any fluctuation</span><span>Task Manager // our own test, results vary by PC</span></div>
       </div>
     </section>
 
