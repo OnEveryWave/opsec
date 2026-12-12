@@ -1,6 +1,6 @@
 # OPSEC
 
-**Website:** https://oneverywave.github.io/opsec
+**Website:** https://opsec-bss.pages.dev
 
 **A fast, privacy-first browser for Windows, written in Rust.**
 
