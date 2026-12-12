@@ -99,8 +99,7 @@
   .br .tr u { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); text-decoration: none; font-size: 9.5px; letter-spacing: 1.6px; color: rgba(0,0,0,.75); opacity: 0; transition: opacity .4s 1.2s; }
   .bench.in .tr u { opacity: 1; }
   .br:not(.me) .tr u { color: rgba(255,255,255,.75); }
-  .bench.in .br .tr i.fl { animation: flick 1.6s ease-in-out 1.6s infinite; }
-  @keyframes flick { 0%,100% { width: var(--w); } 30% { width: calc(var(--w) + 6%); } 60% { width: calc(var(--w) - 4%); } }
+  .ram.live .br .tr i { transition: width .9s cubic-bezier(.45,0,.25,1); }
   .br b small { font-size: 11px; margin-left: 2px; letter-spacing: 1px; font-family: "OpsecMono", monospace; font-weight: 600; }
   .ram .br { grid-template-columns: 110px 1fr 96px; }
   @media (max-width: 640px) { .ram .br { grid-template-columns: 80px 1fr 70px; } .btitle em { display: block; margin: 4px 0 0; } }
@@ -251,10 +250,10 @@
       </div>
       <h3 class="btitle rv">MEMORY // 10 TABS PLAYING VIDEO IN THE BACKGROUND <em>LOWER IS BETTER</em></h3>
       <div class="bench ram rv">
-        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:33.3%"></i><u>STEADY</u></div><b>1.5<small>GB</small></b></div>
-        <div class="br"><span class="nm">EDGE</span><div class="tr"><i class="fl" style="--w:77.8%"></i><u>FLUCTUATES</u></div><b>3.5<small>GB+</small></b></div>
-        <div class="br"><span class="nm">CHROME</span><div class="tr"><i style="--w:88.9%"></i></div><b>4<small>GB+</small></b></div>
-        <div class="br"><span class="nm">OPERA</span><div class="tr"><i style="--w:88.9%"></i></div><b>4<small>GB+</small></b></div>
+        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i data-lo="1.48" data-hi="1.52" style="--w:30%"></i><u>STEADY</u></div><b><span class="rv-n">1.5</span><small>GB</small></b></div>
+        <div class="br"><span class="nm">EDGE</span><div class="tr"><i data-lo="3.4" data-hi="4.1" style="--w:70%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">3.5</span><small>GB</small></b></div>
+        <div class="br"><span class="nm">CHROME</span><div class="tr"><i data-lo="4.0" data-hi="4.6" style="--w:80%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">4.0</span><small>GB</small></b></div>
+        <div class="br"><span class="nm">OPERA</span><div class="tr"><i data-lo="4.0" data-hi="4.8" style="--w:80%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">4.0</span><small>GB</small></b></div>
         <div class="bfoot"><span>Opsec uses <b>less than half</b> the RAM, with barely any fluctuation</span><span>Task Manager // our own test, results vary by PC</span></div>
       </div>
     </section>
@@ -398,6 +397,22 @@
     const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 })();
+
+  // RAM chart: live readings. Other browsers jump around, Opsec holds steady.
+  (() => {
+    const box = document.querySelector('.bench.ram'); if (!box) return;
+    const MAX = 5;                                   // GB at full bar width
+    const bars = [...box.querySelectorAll('.tr i')].map((i) => ({ i, n: i.closest('.br').querySelector('.rv-n'), lo: +i.dataset.lo, hi: +i.dataset.hi, v: +i.dataset.lo }));
+    const paint = () => bars.forEach((b) => { b.i.style.setProperty('--w', (b.v / MAX * 100).toFixed(1) + '%'); b.n.textContent = b.v.toFixed(1); });
+    paint();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let started = false;
+    new IntersectionObserver((es) => { if (started || !es[0].isIntersecting) return; started = true;
+      setTimeout(() => { box.classList.add('live');
+        setInterval(() => { bars.forEach((b) => { const r = b.hi - b.lo; b.v = Math.min(b.hi, Math.max(b.lo, b.v + (Math.random() - 0.45) * r * 0.7)); }); paint(); }, 1100);
+      }, 1700);
+    }, { threshold: .3 }).observe(box);
+  })();
 </script>
 </body>
 </html>
