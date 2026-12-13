@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opsec // the fast, private browser for Windows</title>
-<meta name="description" content="Opsec is a fast, privacy-first web browser for Windows, written in Rust. Ads and trackers blocked before they load, incognito tabs, encrypted login saver, themes and a command bar. Scores 27.4 on Speedometer 3.1 and uses less than half the RAM of other browsers.">
-<meta property="og:title" content="Opsec // the fast, private browser for Windows">
-<meta property="og:description" content="A fast, private browser for Windows. Ads and trackers blocked before they load. Written in Rust. Free download.">
+<title>Opsec // the fast, light browser for Windows</title>
+<meta name="description" content="Opsec is a fast, lightweight web browser for Windows. It uses far less RAM and CPU than other browsers, loads pages quickly and blocks ads, YouTube ads included. Free, no account needed.">
+<meta property="og:title" content="Opsec // the fast, light browser for Windows">
+<meta property="og:description" content="A fast, light browser for Windows. Less RAM, less CPU, no ads (YouTube too). Free download.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opsec-bss.pages.dev/">
 <meta property="og:site_name" content="Opsec">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Opsec // the fast, private browser for Windows">
-<meta name="twitter:description" content="A fast, private browser for Windows. Ads and trackers blocked before they load. Written in Rust. Free download.">
+<meta name="twitter:title" content="Opsec // the fast, light browser for Windows">
+<meta name="twitter:description" content="A fast, light browser for Windows. Less RAM, less CPU, no ads (YouTube too). Free download.">
 <meta name="twitter:image" content="https://opsec-bss.pages.dev/assets/shots/overview.webp">
 <meta property="og:image" content="https://opsec-bss.pages.dev/assets/shots/overview.webp">
 <meta name="theme-color" content="#000000">
@@ -167,6 +167,14 @@
   .final h2 { margin-top: 0; }
   .final .cta { margin-top: 30px; }
 
+  .soc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .soc a { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 6px; color: #e9e9e9; text-decoration: none; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .soc a:hover { border-color: rgba(57,255,136,.55); box-shadow: 0 0 24px rgba(57,255,136,.18); transform: translateY(-2px); }
+  .soc svg { width: 26px; height: 26px; color: var(--neon); flex: none; }
+  .soc span { display: flex; flex-direction: column; gap: 4px; font-weight: 700; letter-spacing: 2px; font-size: 13px; }
+  .soc small { font-weight: 400; letter-spacing: .5px; color: var(--dim); font-size: 12px; text-transform: none; }
+  @media (max-width: 760px) { .soc { grid-template-columns: 1fr; } }
+  footer a { color: inherit; }
   footer { margin-top: 90px; border-top: 1px solid rgba(255,255,255,.06); }
   footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 40px; font-size: 12px; color: var(--dim); letter-spacing: 1px; flex-wrap: wrap; }
   footer b { color: var(--neon); font-weight: 600; }
@@ -207,8 +215,9 @@
       <a href="#screens">[ SCREENS ]</a>
       <a href="#install">[ INSTALL ]</a>
       <a href="#faq">[ FAQ ]</a>
+      <a href="#social">[ FOLLOW ]</a>
     </div>
-    <a class="mini dl-link" href="https://github.com/OnEveryWave/opsec/releases/latest">DOWNLOAD</a>
+    <a class="mini dl-link" href="https://github.com/OpsecBrowser/opsec/releases/latest">DOWNLOAD</a>
   </nav>
 </header>
 
@@ -218,28 +227,28 @@
       <span class="tag rv">[ <b id="verTag">LATEST</b> // WINDOWS 10 + 11 // FREE ]</span>
       <img class="logo-big rv" style="--d:.05s" src="assets/logo.svg" alt="Opsec logo">
       <h1 class="rv" style="--d:.1s">OPSEC</h1>
-      <p class="lead rv" style="--d:.18s">The browser that <em>blocks ads and trackers before they even load</em>. Written in Rust, built for speed, dressed in black.</p>
+      <p class="lead rv" style="--d:.18s">The browser that <em>runs light</em>: a fraction of the CPU and far less RAM than the big names. Fast pages, no ads (YouTube too), dressed in black.</p>
       <div class="cta rv" style="--d:.26s">
-        <a class="dl dl-link" href="https://github.com/OnEveryWave/opsec/releases/latest">
+        <a class="dl dl-link" href="https://github.com/OpsecBrowser/opsec/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg>
           <span class="txt">DOWNLOAD FOR WINDOWS<small class="dl-sub">OPSEC SETUP // 64-BIT</small></span>
         </a>
-        <div class="meta"><span class="dl-meta">Windows 10 / 11, 64-bit</span> // <a href="https://github.com/OnEveryWave/opsec/releases">all versions</a></div>
+        <div class="meta"><span class="dl-meta">Windows 10 / 11, 64-bit</span> // <a href="https://github.com/OpsecBrowser/opsec/releases">all versions</a></div>
       </div>
       <div class="shot" id="heroShot"><img src="assets/shots/overview.webp" width="1600" height="700" alt="Opsec new tab page with the control panel open"></div>
     </section>
 
     <div class="stats">
       <div class="stat rv"><b data-n="27.4">27.4</b><span>Speedometer 3.1 score in our tests</span></div>
-      <div class="stat rv" style="--d:.06s"><b>0</b><span>Trackers, telemetry or accounts</span></div>
-      <div class="stat rv" style="--d:.12s"><b data-n="6">6</b><span>Color themes</span></div>
-      <div class="stat rv" style="--d:.18s"><b>RUST</b><span>Lightweight native shell</span></div>
+      <div class="stat rv" style="--d:.06s"><b>3%</b><span>CPU with 6 tabs open in our test</span></div>
+      <div class="stat rv" style="--d:.12s"><b>1.3<small style="font-size:.5em">GB</small></b><span>RAM with 6 tabs open in our test</span></div>
+      <div class="stat rv" style="--d:.18s"><b>0</b><span>Ads, YouTube included</span></div>
     </div>
 
     <section id="bench">
       <div class="kick rv">[ BENCHMARK ]</div>
       <h2 class="rv">FASTER. <i>LIGHTER</i>.</h2>
-      <p class="sub rv">Speedometer 3.1 measures how quickly a browser runs real web apps (higher is better). Then we opened 10 tabs playing video in the background and watched the RAM. Same PC for every browser.</p>
+      <p class="sub rv">We opened the same 6 tabs in Opsec and Opera and watched Task Manager: Opsec used about a quarter of the CPU and just over half the RAM. Speedometer 3.1 measures how quickly a browser runs real web apps (higher is better). Same PC for every browser.</p>
       <h3 class="btitle rv" style="margin-top:34px">SPEED // SPEEDOMETER 3.1 <em>HIGHER IS BETTER</em></h3>
       <div class="bench rv" style="margin-top:14px">
         <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:100%"></i></div><b>27.4</b></div>
@@ -248,29 +257,33 @@
         <div class="br"><span class="nm">CHROME</span><div class="tr"><i style="--w:70.8%"></i></div><b>19.4</b></div>
         <div class="bfoot"><span><b>+29%</b> vs Edge // <b>+34%</b> vs Opera // <b>+41%</b> vs Chrome</span><span>Speedometer 3.1 // our own test, results vary by PC</span></div>
       </div>
-      <h3 class="btitle rv">MEMORY // 10 TABS PLAYING VIDEO IN THE BACKGROUND <em>LOWER IS BETTER</em></h3>
+      <h3 class="btitle rv">CPU // 6 TABS OPEN <em>LOWER IS BETTER</em></h3>
+      <div class="bench rv" style="margin-top:14px">
+        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i style="--w:23%"></i></div><b>3<small>%</small></b></div>
+        <div class="br"><span class="nm">OPERA</span><div class="tr"><i style="--w:100%"></i></div><b>13<small>%</small></b></div>
+        <div class="bfoot"><span>About <b>4x less</b> CPU: cooler PC, longer battery</span><span>Task Manager // our own test, results vary by PC</span></div>
+      </div>
+      <h3 class="btitle rv">MEMORY // 6 TABS OPEN <em>LOWER IS BETTER</em></h3>
       <div class="bench ram rv">
-        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i data-lo="1.48" data-hi="1.52" style="--w:30%"></i><u>STEADY</u></div><b><span class="rv-n">1.5</span><small>GB</small></b></div>
-        <div class="br"><span class="nm">EDGE</span><div class="tr"><i data-lo="3.4" data-hi="4.1" style="--w:70%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">3.5</span><small>GB</small></b></div>
-        <div class="br"><span class="nm">CHROME</span><div class="tr"><i data-lo="4.0" data-hi="4.6" style="--w:80%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">4.0</span><small>GB</small></b></div>
-        <div class="br"><span class="nm">OPERA</span><div class="tr"><i data-lo="4.0" data-hi="4.8" style="--w:80%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">4.0</span><small>GB</small></b></div>
-        <div class="bfoot"><span>Opsec uses <b>less than half</b> the RAM, with barely any fluctuation</span><span>Task Manager // our own test, results vary by PC</span></div>
+        <div class="br me"><span class="nm">OPSEC</span><div class="tr"><i data-lo="1.28" data-hi="1.33" style="--w:43%"></i><u>STEADY</u></div><b><span class="rv-n">1.3</span><small>GB</small></b></div>
+        <div class="br"><span class="nm">OPERA</span><div class="tr"><i data-lo="2.25" data-hi="2.6" style="--w:77%"></i><u>FLUCTUATES</u></div><b><span class="rv-n">2.3</span><small>GB</small></b></div>
+        <div class="bfoot"><span>Opsec uses <b>43% less</b> RAM</span><span>Task Manager // our own test, results vary by PC</span></div>
       </div>
     </section>
 
     <section id="features">
       <div class="kick rv">[ FEATURES ]</div>
-      <h2 class="rv">PRIVATE BY <i>DEFAULT</i>.</h2>
-      <p class="sub rv">Everything that matters is on from the first launch. No sign up, no sync servers, no data leaving your PC.</p>
+      <h2 class="rv">LIGHT BY <i>DEFAULT</i>.</h2>
+      <p class="sub rv">Everything that keeps it fast is on from the first launch. No sign up, nothing to set up.</p>
       <div class="grid">
-        <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Ad Blocker</h3><p>Ads and trackers are cut off at the network level, before a single byte loads. Strict tracking prevention, fingerprint protection and cookie banners auto-rejected.</p></div>
+        <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Ad Blocker</h3><p>Ads are stopped before they load, YouTube ads included. Less junk to download means faster pages and less RAM. Switch it off any time.</p></div>
         <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></div><h3>Video pop-out</h3><p>Pop any web video into a floating window and keep browsing. The built-in player also plays files from your PC.</p></div>
         <div class="card rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.2 2.3 2 4 2s3-.8 4-2M9 9.5h.01M15 9.5h.01"/></svg></div><h3>Incognito tabs</h3><p>Open one with <kbd>CTRL+SHIFT+N</kbd>. No history, cookies, logins or form data. Gone the moment you close it.</p></div>
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div><h3>Encrypted login saver</h3><p>Opsec's own login saver, locked to your Windows account. Logins never leave your PC.</p></div>
-        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7l4 4-4 4M11 17h9"/></svg></div><h3>Command bar</h3><p>Press <kbd>CTRL+K</kbd> to jump to any tab, bookmark or action, or search the web, from one box.</p></div>
+        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7l4 4-4 4M11 17h9"/></svg></div><h3>Tab sleep</h3><p>Tabs you are not using go to sleep, so they stop using CPU and memory until you come back.</p></div>
         <div class="card rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></div><h3>Control panel</h3><p>RAM, network and CPU limiters, plus a hot tabs list to sleep or close the heavy ones.</p></div>
         <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg></div><h3>Opsec Studio</h3><p>Crop, rotate and slice images into grids. Trim videos and cut them into parts. All on your PC.</p></div>
-        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><h3>Tab snooze</h3><p>Background tabs stop running after the time you pick, so memory goes to what you're actually using.</p></div>
+        <div class="card rv" style="--d:.05s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><h3>Light mode</h3><p>Eight themes, including a light mode and a calm no-neon look. Switch in one click.</p></div>
         <div class="card rv" style="--d:.1s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Auto updates</h3><p>New versions download in the background and are checked with a digital signature before they install.</p></div>
       </div>
     </section>
@@ -278,13 +291,12 @@
     <section id="screens">
       <div class="kick rv">[ SCREENS ]</div>
       <h2 class="rv">MAKE IT <i>YOURS</i>.</h2>
-      <p class="sub rv">Six accent colors, soft UI sounds, a side bar, and a new tab page that reacts to your cursor.</p>
+      <p class="sub rv">Eight themes including light mode, soft UI sounds, a side bar, and a new tab page that reacts to your cursor.</p>
       <div class="gal">
-        <figure class="full wide rv"><div class="im"><img src="assets/shots/themes.webp" width="1600" height="700" loading="lazy" alt="Theme and sound panel with the Violet theme"></div><figcaption><b>THEMES</b> // neon, crimson, violet, cyan, amber, ice</figcaption></figure>
-        <figure class="rv"><div class="im"><img src="assets/shots/command.webp" width="560" height="192" loading="lazy" alt="Command bar"></div><figcaption><b>COMMAND BAR</b> // ctrl+k</figcaption></figure>
+        <figure class="full wide rv"><div class="im"><img src="assets/shots/themes.webp" width="1600" height="700" loading="lazy" alt="Theme and sound panel with the Violet theme"></div><figcaption><b>THEMES</b> // neon, crimson, violet, cyan, amber, ice, no neon, light</figcaption></figure>
         <figure class="rv" style="--d:.06s"><div class="im"><img src="assets/shots/control.webp" width="420" height="680" loading="lazy" alt="Control panel" style="max-height:420px;width:auto"></div><figcaption><b>CONTROL</b> // ram, network, cpu</figcaption></figure>
         <div class="trio">
-          <figure class="rv"><div class="im"><img src="assets/shots/adblock.webp" width="320" height="271" loading="lazy" alt="Ad Blocker menu"></div><figcaption><b>AD BLOCKER</b> // blocked before it loads</figcaption></figure>
+          <figure class="rv"><div class="im"><img src="assets/shots/adblock.webp" width="320" height="271" loading="lazy" alt="Ad Blocker menu"></div><figcaption><b>AD BLOCKER</b> // youtube too</figcaption></figure>
           <figure class="rv" style="--d:.06s"><div class="im"><img src="assets/shots/login.webp" width="340" height="211" loading="lazy" alt="Save login prompt"></div><figcaption><b>LOGIN SAVER</b> // encrypted</figcaption></figure>
           <figure class="rv" style="--d:.12s"><div class="im"><img src="assets/shots/installer.webp" width="1360" height="470" loading="lazy" alt="Opsec setup"></div><figcaption><b>SETUP</b> // no admin needed</figcaption></figure>
         </div>
@@ -295,7 +307,7 @@
       <div class="kick rv">[ INSTALL ]</div>
       <h2 class="rv">UP IN <i>30</i> SECONDS.</h2>
       <div class="steps">
-        <div class="step rv"><h3>Download</h3><p>Grab <b>Opsec-Setup.exe</b> with the button above. It's small and needs Windows 10 or 11, 64-bit.</p></div>
+        <div class="step rv"><h3>Download</h3><p>Grab <b>Opsec-Setup.exe</b> with the button above. It needs Windows 10 or 11, 64-bit.</p></div>
         <div class="step rv" style="--d:.06s"><h3>Run it</h3><p>If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b> then <b>Run anyway</b>. Opsec isn't code-signed yet, so Windows doesn't know it.</p></div>
         <div class="step rv" style="--d:.12s"><h3>Browse</h3><p>Setup installs just for you, no admin needed, and adds Start menu and desktop shortcuts. Updates arrive on their own.</p></div>
       </div>
@@ -306,19 +318,30 @@
       <h2 class="rv">QUESTIONS.</h2>
       <div class="faq">
         <details class="rv"><summary>Is Opsec free?</summary><p>Yes. No account, no subscription, no ads.</p></details>
-        <details class="rv"><summary>Do websites work normally?</summary><p>Yes. Opsec runs on the Chromium-based WebView2 engine that ships with Windows, so every modern site works, including Google, YouTube and streaming sites.</p></details>
-        <details class="rv"><summary>What does Opsec collect about me?</summary><p>Nothing. There is no telemetry and no Opsec server. Your history, bookmarks and logins stay on your PC, and logins are encrypted with your Windows account.</p></details>
+        <details class="rv"><summary>Do websites work normally?</summary><p>Yes. Opsec runs on its own engine, built on the same open-source core as the biggest browsers, so every modern site works, including Google, YouTube and Spotify.</p></details>
+        <details class="rv"><summary>What does Opsec collect about me?</summary><p>Nothing. There is no Opsec server. Your history, bookmarks and logins stay on your PC.</p></details>
         <details class="rv"><summary>How do updates work?</summary><p>Opsec checks for a new version every few hours. It downloads it, verifies its digital signature, and shows RESTART in the toolbar. Your tabs come back after the restart.</p></details>
+        <details class="rv"><summary>How do I send feedback or report a bug?</summary><p>In Opsec, open Easy Setup and click <b>FEEDBACK</b>, or go to Settings &gt; About. You can also email <a href="mailto:opsecbrowser@gmail.com">opsecbrowser@gmail.com</a> or message <b>@OpsecBrowser</b> on Instagram or X.</p></details>
         <details class="rv"><summary>How do I uninstall it?</summary><p>Open Windows Settings, then Apps, find Opsec and click Uninstall. You can choose to keep or delete your data.</p></details>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="kick rv">[ FOLLOW ]</div>
+      <h2 class="rv">STAY IN THE <i>LOOP</i>.</h2>
+      <div class="soc">
+        <a class="rv" href="https://www.instagram.com/opsecbrowser/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><span>INSTAGRAM<small>@OpsecBrowser</small></span></a>
+        <a class="rv" style="--d:.06s" href="https://x.com/OpsecBrowser" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>X / TWITTER<small>@OpsecBrowser</small></span></a>
+        <a class="rv" style="--d:.12s" href="mailto:opsecbrowser@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>EMAIL<small>opsecbrowser@gmail.com</small></span></a>
       </div>
     </section>
 
     <div class="final rv">
       <div class="kick">[ READY ]</div>
-      <h2>BROWSE <i>DARK</i>.</h2>
+      <h2>BROWSE <i>LIGHTER</i>.</h2>
       <p class="sub" style="margin:0 auto">Free for Windows 10 and 11.</p>
       <div class="cta">
-        <a class="dl dl-link" href="https://github.com/OnEveryWave/opsec/releases/latest">
+        <a class="dl dl-link" href="https://github.com/OpsecBrowser/opsec/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20h16"/></svg>
           <span class="txt">DOWNLOAD FOR WINDOWS<small class="dl-sub">OPSEC SETUP // 64-BIT</small></span>
         </a>
@@ -330,14 +353,14 @@
 <footer>
   <div class="wrap">
     <span>[ OPSEC ] // made by <b>Lunar</b> and <b>Shazy</b></span>
-    <span><a href="https://github.com/OnEveryWave/opsec">github</a> // all rights reserved</span>
+    <span><a href="https://www.instagram.com/opsecbrowser/">instagram</a> // <a href="https://x.com/OpsecBrowser">x</a> // <a href="mailto:opsecbrowser@gmail.com">opsecbrowser@gmail.com</a> // <a href="https://github.com/OpsecBrowser/opsec">github</a> // all rights reserved</span>
   </div>
 </footer>
 
 <script>
 // newest release: point every download button straight at the setup file
 (async () => {
-  const KEY = 'opsec-rel', api = 'https://api.github.com/repos/OnEveryWave/opsec/releases/latest';
+  const KEY = 'opsec-rel', api = 'https://api.github.com/repos/OpsecBrowser/opsec/releases/latest';
   let rel = null;
   try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 10 * 60e3) rel = c.r; } catch (_) {}
   if (!rel) {
@@ -401,7 +424,7 @@
   // RAM chart: live readings. Other browsers jump around, Opsec holds steady.
   (() => {
     const box = document.querySelector('.bench.ram'); if (!box) return;
-    const MAX = 5;                                   // GB at full bar width
+    const MAX = 3;                                   // GB at full bar width
     const bars = [...box.querySelectorAll('.tr i')].map((i) => ({ i, n: i.closest('.br').querySelector('.rv-n'), lo: +i.dataset.lo, hi: +i.dataset.hi, v: +i.dataset.lo }));
     const paint = () => bars.forEach((b) => { b.i.style.setProperty('--w', (b.v / MAX * 100).toFixed(1) + '%'); b.n.textContent = b.v.toFixed(1); });
     paint();

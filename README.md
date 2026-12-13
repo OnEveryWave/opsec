@@ -2,23 +2,27 @@
 
 **Website:** https://opsec-bss.pages.dev
 
-**A fast, privacy-first browser for Windows, written in Rust.**
+**A fast, light browser for Windows.**
 
-Opsec blocks ads and trackers before they even load, keeps nothing you don't ask it to, and stays out of your way with a dark, minimal look.
+Opsec uses a fraction of the CPU and far less RAM than the big browsers, loads pages quickly and blocks ads, YouTube included. Dark and minimal by default, with a light mode too.
 
 ### Download
-Get the latest **Opsec-Setup.exe** from [Releases](https://github.com/OnEveryWave/opsec/releases/latest). It needs Windows 10 or 11, 64-bit.
+Get the latest **Opsec-Setup.exe** from [Releases](https://github.com/OpsecBrowser/opsec/releases/latest). It needs Windows 10 or 11, 64-bit.
 
 ### Why Opsec
-- **Privacy first:** ads and trackers are blocked at the network level, with strict tracking prevention, fingerprint protection, cookie-banner auto-reject and Global Privacy Control.
-- **Incognito tabs** that keep nothing: Ctrl+Shift+N.
-- **Encrypted login saver:** logins are locked to your Windows account and never leave your PC.
-- **YouTube ad blocking.**
-- **Control panel:** RAM, network and CPU limiters, plus a hot-tabs list.
-- **Productivity:** command bar (Ctrl+K), tab search, tab groups, tab snooze, reader mode, screenshots, notes and Opsec Studio for cropping and slicing images and videos.
-- **Your style:** six themes, optional UI sounds, side bar, and a cursor-reactive new tab page.
-- **Fast:** a lightweight Rust shell on the Chromium-based WebView2 engine. Every modern site works, and it scored 27.4 on Speedometer 3.1 in our tests.
+- **Light on your PC:** with 6 tabs open in our test, Opsec used 3% CPU and 1.3 GB RAM, about a quarter of the CPU and just over half the RAM of a popular gaming browser.
+- **Fast pages:** ads are stopped before they load, so there's less to download.
+- **YouTube ad blocker** built in, with an on/off switch.
+- **Tab sleep:** tabs you aren't using stop using CPU and memory.
+- **Easy:** downloads ask where to save, extensions open their own popups, Ctrl+F finds text in a page.
+- **Your style:** six colors, each with a light mode and a no-glow switch, optional UI sounds, side bar, and a cursor-reactive new tab page.
+- **Every site works:** Opsec runs on its own engine, built on the same open-source core as the biggest browsers.
 - **Auto-updates** with signature checks.
+
+### Feedback and socials
+- Feedback: in Opsec, open Easy Setup > **FEEDBACK**, or email **opsecbrowser@gmail.com**
+- Instagram: [@OpsecBrowser](https://www.instagram.com/opsecbrowser/)
+- X / Twitter: [@OpsecBrowser](https://x.com/OpsecBrowser)
 
 ### Made by
 **Lunar** and **Shazy**.
