@@ -339,7 +339,7 @@
       <div class="kick rv">[ INSTALL ]</div>
       <h2 class="rv">UP IN <i>30</i> SECONDS.</h2>
       <div class="steps">
-        <div class="step rv"><h3>Download</h3><p>Grab <b>Opsec-Setup.msi</b> with the button above. It needs Windows 10 or 11, 64-bit.</p></div>
+        <div class="step rv"><h3>Download</h3><p>Grab <b>Opsec-Setup.exe</b> with the button above. It needs Windows 10 or 11, 64-bit.</p></div>
         <div class="step rv" style="--d:.06s"><h3>Run it</h3><p>If Windows says <b>"Windows protected your PC"</b>, click <b>More info</b> then <b>Run anyway</b>. Opsec isn't code-signed yet, so Windows doesn't know it.</p></div>
         <div class="step rv" style="--d:.12s"><h3>Browse</h3><p>Setup installs just for you, no admin needed, and adds Start menu and desktop shortcuts. Updates arrive on their own.</p></div>
       </div>
@@ -403,7 +403,7 @@
       const r = await fetch(api, { headers: { Accept: 'application/vnd.github+json' } });
       if (!r.ok) return;
       const j = await r.json();
-      const as = j.assets || [], a = as.find((x) => /^opsec-setup.*\.msi$/i.test(x.name)) || as.find((x) => /^opsec-setup.*\.exe$/i.test(x.name));
+      const as = j.assets || [], a = as.find((x) => /^opsec-setup.*\.exe$/i.test(x.name)) || as.find((x) => /^opsec-setup.*\.msi$/i.test(x.name));
       rel = { tag: j.tag_name, url: a ? a.browser_download_url : j.html_url, size: a ? a.size : 0 };
       sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), r: rel }));
     } catch (_) { return; }
